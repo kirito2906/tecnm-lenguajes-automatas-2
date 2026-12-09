@@ -177,5 +177,3 @@ TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion36.md
 ---
 
 **Firma digital:** [kirito2906]
-
-
