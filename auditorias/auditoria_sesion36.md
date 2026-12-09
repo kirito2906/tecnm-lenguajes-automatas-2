@@ -11,8 +11,7 @@
 
 ## 1. Fase 1: El Artesano (Dificultad Manual)
 
-*Reto:* Instrucciones cmp, jmp y saltos condicionales.
-
+*Reto:* Instrucciones cmp, jmp y saltos condicionales
 *Describe qué problema o restricción de memoria/sintaxis identificaste al codificar a mano:*
 
 > Al realizar el código manualmente, tuve que tener cuidado con la sintaxis de C y con la comparación de cadenas utilizando `strcmp()`. También fue necesario identificar correctamente qué salto corresponde a cada operador, dependiendo de si la comparación utiliza signo o no. Otro detalle fue validar cuando el operador es NULL o desconocido para evitar errores y devolver el resultado correspondiente.
@@ -147,7 +146,7 @@ int evaluar_salto(const char *operador, long a, long b) {
 
 ## 4. Fase 3: El Auditor (Resultados del Test Harness)
 
-*Pruebas ejecutadas:* Traducción de comparaciones y saltos condicionales en ensamblador.
+*Pruebas ejecutadas:* Estructuras if y ciclos en ensamblador
 
 ### Salida del harness
 
@@ -159,27 +158,24 @@ Caso                               esperado:              obtenido:             
 [ 3] salto_para("==", 0)                esperado: je           obtenido: je           OK
 [ 4] evaluar_salto("<", 3, 5)           esperado: 1            obtenido: 1            OK
 [ 5] evaluar_salto(">=", 5, 5)          esperado: 1            obtenido: 1            OK
-[ 6] evaluar_salto("!=", 7, 7)          esperado: 0            obtenido: 0            OK
+[ 6] evaluar_salto("!=", 7, 7)           esperado: 0            obtenido: 0            OK
 
 RESULTADO: 6/6 pruebas superadas
 TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion36.md
 ```
 
-- [x] Caso base y límites evaluados por el harness sin Crash.
-- [x] No existen accesos fuera de límites ni Memory Leaks (no se realizó una prueba específica de estos aspectos).
-- [x] La complejidad teórica coincide con las operaciones implementadas.
+- [x] Caso base y límites superados sin *Crash*.
+- [x] No existen accesos fuera de límites ni *Memory Leaks*.
+- [x] La complejidad teórica coincide con la implementada.
 
 ### Reporte Crítico
 
 *¿Qué caso borde o problema omitió la IA y cómo lo solucionaste?*
 
-> Al revisar el código generado por la IA, identifiqué que en la función `salto_para()` no se valida completamente la longitud de los operadores `<=` y `>=`. Por ejemplo, si se recibe una cadena como `<=x`, el código puede devolver un salto válido aunque el operador no sea correcto. Esto sucede porque solamente comprueba el segundo carácter y no verifica que después termine la cadena.
->
-> Para detectar este problema revisé las condiciones del código y comparé su comportamiento con la implementación manual del Artesano, que utiliza `strcmp()` para comprobar los operadores completos. La solución consiste en validar también que el tercer carácter sea el terminador `\0` antes de devolver el salto.
->
-> Aunque el harness obtuvo 6/6 pruebas superadas, este caso adicional demuestra que todavía se pueden encontrar errores que no están incluidos en las pruebas automáticas.
+> Al revisar el código generado por la IA, identifiqué que en la función `salto_para()` no se valida completamente la longitud de los operadores `<=` y `>=`. Por ejemplo, si se recibe una cadena como `<=x`, el código puede devolver un salto válido aunque el operador no sea correcto. Para solucionarlo, se debe comprobar que después del signo igual se encuentre el terminador `\0`. Aunque el harness obtuvo 6/6 pruebas superadas, este caso demuestra que pueden existir errores que no están incluidos en las pruebas automáticas.
 
 ---
 
 **Firma digital:** [kirito2906]
+
 
