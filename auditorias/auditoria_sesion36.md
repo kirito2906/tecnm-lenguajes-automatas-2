@@ -35,8 +35,7 @@
 Contexto:
 Estoy trabajando en la materia Lenguajes y Autómatas II.
 Necesito implementar funciones en lenguaje C para traducir
-operadores relacionales a instrucciones de salto en ensamblador
-AT&T.
+operadores relacionales a instrucciones de salto en ensamblador AT&T.
 
 Rol:
 Actúa como un ingeniero de software especializado en sistemas,
@@ -63,8 +62,8 @@ debe devolver "nop" y evaluar_salto() debe devolver 0.
 
 Output:
 Entrega únicamente código C modular, compatible con GCC,
-sin modificar las firmas originales y sin incluir una función
-main(). Utiliza las bibliotecas necesarias y evita advertencias
+sin modificar las firmas originales y sin incluir una función main().
+Utiliza las bibliotecas necesarias y evita advertencias
 al compilar con -std=c11 -Wall -Wextra -Werror.
 ```
 
@@ -158,7 +157,7 @@ Caso                               esperado:              obtenido:             
 [ 3] salto_para("==", 0)                esperado: je           obtenido: je           OK
 [ 4] evaluar_salto("<", 3, 5)           esperado: 1            obtenido: 1            OK
 [ 5] evaluar_salto(">=", 5, 5)          esperado: 1            obtenido: 1            OK
-[ 6] evaluar_salto("!=", 7, 7)           esperado: 0            obtenido: 0            OK
+[ 6] evaluar_salto("!=", 7, 7)          esperado: 0            obtenido: 0            OK
 
 RESULTADO: 6/6 pruebas superadas
 TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion36.md
