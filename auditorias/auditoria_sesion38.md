@@ -1,10 +1,10 @@
 # Bitácora de Requerimientos y Auditoría IA — Sesión 38
 
-**Materia:** Lenguajes y Autómatas II (SCD-1016)
-**Tema:** Enlace y Creación de Binarios ELF
-**Docente Titular:** MCC. Iván Márquez Larios (`ijmarquezl`)
-**Estudiante:** Héctor Ivan Varguez Andrade
-**Matrícula:** 24531321
+**Materia:** Lenguajes y Autómatas II (SCD-1016)\
+**Tema:** Enlace y Creación de Binarios ELF\
+**Docente Titular:** MCC. Iván Márquez Larios (`ijmarquezl`)\
+**Estudiante:** Héctor Ivan Varguez Andrade\
+**Matrícula:** 24531321\
 **Track:** C (el harness evalúa C; la versión en Rust es opcional y no se califica con este harness)
 
 ---
@@ -69,12 +69,11 @@ su propia función principal.
 
 ```c
 #include "api_sesion38.h"
+#include <stddef.h>
 #include <ctype.h>
 
 int codigo_salida(int retorno_main) {
-    unsigned int resultado = (unsigned int)retorno_main;
-    resultado = resultado % 256u;
-    return (int)resultado;
+    return retorno_main & 0xFF;
 }
 
 int simbolos_sin_resolver(const char *tabla) {
@@ -148,4 +147,3 @@ RESULTADO: No se obtuvo una ejecución válida del harness.
 ---
 
 **Firma digital:** [kirito2906]
-
