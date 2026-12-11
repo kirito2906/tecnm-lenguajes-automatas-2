@@ -1,17 +1,17 @@
 # Bitácora de Requerimientos y Auditoría IA — Sesión 36
 
-**Materia:** Lenguajes y Autómatas II (SCD-1016)
-**Tema:** Traducción de Comparaciones y Saltos
-**Docente Titular:** MCC. Iván Márquez Larios (`ijmarquezl`)
-**Estudiante:** Héctor Ivan Varguez Andrade
-**Matrícula:** 24531321
+**Materia:** Lenguajes y Autómatas II (SCD-1016)\
+**Tema:** Traducción de Comparaciones y Saltos\
+**Docente Titular:** MCC. Iván Márquez Larios (`ijmarquezl`)\
+**Estudiante:** Héctor Ivan Varguez Andrade\
+**Matrícula:** 24531321\
 **Track:** C (el harness evalúa C; la versión en Rust es opcional y no se califica con este harness)
 
 ---
 
 ## 1. Fase 1: El Artesano (Dificultad Manual)
 
-*Reto:* Instrucciones cmp, jmp y saltos condicionales
+*Reto:* Instrucciones cmp, jmp y saltos condicionales\
 *Describe qué problema o restricción de memoria/sintaxis identificaste al codificar a mano:*
 
 > Al realizar el código manualmente, tuve que tener cuidado con la sintaxis de C y con la comparación de cadenas utilizando `strcmp()`. También fue necesario identificar correctamente qué salto corresponde a cada operador, dependiendo de si la comparación utiliza signo o no. Otro detalle fue validar cuando el operador es NULL o desconocido para evitar errores y devolver el resultado correspondiente.
